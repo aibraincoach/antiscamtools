@@ -73,7 +73,7 @@ h1 {
   max-width: 32ch;
 }
 
-/* Card */
+/* Card — informational only; My Call Helper is not linked until it ships */
 .card {
   display: block;
   padding: 1.5rem;
@@ -81,15 +81,6 @@ h1 {
   border-radius: 0.5rem;
   background: var(--card-bg);
   color: var(--fg);
-  text-decoration: none;
-}
-
-.card:hover {
-  background: #e8eff8;
-}
-
-.card:hover .card-action {
-  text-decoration: underline;
 }
 
 .card-title {
@@ -115,13 +106,6 @@ h1 {
   display: block;
   margin-top: 0.75rem;
   color: var(--muted);
-}
-
-.card-action {
-  display: inline-block;
-  margin-top: 1rem;
-  color: var(--link);
-  font-weight: 700;
 }
 
 /* Footer */
@@ -161,12 +145,6 @@ a:focus-visible {
   outline: 4px solid var(--focus);
   outline-offset: 3px;
   border-radius: 0.25rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card {
-    transition: background-color 120ms ease-in-out;
-  }
 }
 
 @media (min-width: 40rem) {
