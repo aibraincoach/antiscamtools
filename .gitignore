@@ -41,9 +41,6 @@ Thumbs.db
 .vscode/
 *.swp
 
-# Testing
-.nyc_output/
-
 # Misc
 .tmp/
 tmp/
