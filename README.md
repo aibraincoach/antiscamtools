@@ -1,0 +1,34 @@
+# Anti-Scam Tools (name TBD)
+
+A nonprofit **"Granola for scam calls"** for older adults.
+
+The app listens to a phone call placed on speakerphone, and:
+
+- **Live notes, large type** — writes what's being said in real time, in text big enough to read comfortably.
+- **Advice pane** — a separate panel alongside the notes that watches the conversation and warns about known scam patterns (gift cards, wire transfers, "your account is compromised", urgent secrecy, and so on), with a clear red **Stop** alert.
+- **Call history** — keeps a record of past calls and their notes so nothing is lost.
+- **Eyesight settings front and centre** — text size and high-contrast controls are first-class, not buried in a menu, because the audience is older adults with varying vision.
+
+Product name is still TBD. Site: [antiscamtools.tech](https://antiscamtools.tech).
+
+---
+
+Built during the **Fireworks Ultra-Fast Buildathon** (started Dec 14, 2026). All code in this repo was written during the event.
+
+AI disclosure: built with AI coding agents (Claude Code routed through Fireworks Nexus).
+
+## Setup
+
+TODO
+
+## Demo
+
+TODO
+
+## Tech stack
+
+TODO
+
+## License
+
+[MIT](LICENSE)
