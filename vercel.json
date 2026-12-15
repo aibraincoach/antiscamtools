@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/mycallhelper",
+      "destination": "https://mycallhelper.example.com"
+    },
+    {
+      "source": "/mycallhelper/:path*",
+      "destination": "https://mycallhelper.example.com/:path*"
+    }
+  ]
+}
