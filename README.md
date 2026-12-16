@@ -27,8 +27,8 @@ The site is plain static HTML/CSS, deployed to Vercel at
 [www.antiscamtools.tech](https://www.antiscamtools.tech). The project is Git-connected, so
 every push to `main` redeploys.
 
-`vercel.json` rewrites `/mycallhelper` and `/mycallhelper/:path*` to the My Call Helper production deployment.
-The hub card links to `/mycallhelper`.
+TODO: when My Call Helper has its own Vercel deployment, add rewrites to `vercel.json` so
+`/mycallhelper` and `/mycallhelper/:path*` proxy to it, and restore the card's link.
 
 Note: Vercel rewrites cannot read environment variables, so `MYCALLHELPER_URL` cannot be
 interpolated there. The destination has to be a literal URL in `vercel.json` (or generated
