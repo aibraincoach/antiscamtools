@@ -1,44 +1,99 @@
 <!DOCTYPE html>
-<html lang="en-CA">
+<html lang="en-CA" data-text-step="0" data-contrast="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anti-Scam Tools</title>
   <meta name="description" content="Free tools that help older people in the US and Canada spot scams.">
+  <!-- The app's own text size and contrast (localStorage "mch.settings"), set before first paint. -->
+  <script>(function(){try{var raw=window.localStorage.getItem("mch.settings");var s=raw?JSON.parse(raw):null;var step=s&&typeof s.textStep==="number"&&s.textStep%1===0&&s.textStep>=0&&s.textStep<=4?s.textStep:0;var contrast=s&&s.contrast==="high"?"high":"normal";var el=document.documentElement;el.setAttribute("data-text-step",String(step));el.setAttribute("data-contrast",contrast);}catch(e){}})();</script>
+  <link rel="icon" href="hub-mark.svg" type="image/svg+xml">
+  <!-- Fonts are served from this site: no request leaves antiscamtools.tech. -->
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header">
-    <h1>Anti-Scam Tools</h1>
-    <p class="tagline">Free tools that help older people in the US and Canada spot scams.</p>
+  <header class="top-bar">
+    <a class="home" href="/" aria-label="Anti-Scam Tools, home">
+      <svg class="hub-mark" aria-hidden="true" focusable="false" width="40" height="40" viewBox="0 0 48 48"><rect class="tile" width="48" height="48" rx="10"/><path class="on-tile" d="M24 9.5l11.5 4.2v8.6c0 7.6-4.9 12.9-11.5 15.7-6.6-2.8-11.5-8.1-11.5-15.7v-8.6z"/><path class="tile" d="M24 14.6l7 2.6v5.4c0 4.7-2.9 8.1-7 10.1z" opacity="0.28"/></svg>
+      <span class="wordmark">Anti-Scam Tools</span>
+    </a>
+    <div class="controls">
+      <button type="button" class="trigger" aria-expanded="false" aria-controls="text-controls" aria-label="Text size and contrast"><span aria-hidden="true" class="aa"><span class="a1">A</span><span class="a2">a</span></span></button>
+      <div class="group" id="text-controls" data-open="false">
+        <button type="button" class="control" data-action="smaller">Smaller text</button>
+        <button type="button" class="control" data-action="bigger">Bigger text</button>
+        <button type="button" class="control" data-action="contrast" aria-pressed="false">High contrast: Off</button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
-    <div class="card">
-      <span class="card-title">My Call Helper</span>
-      <span class="card-badge">Coming soon</span>
-      <span class="card-text">Notes in large type while you are on a call, plus a warning when something sounds like a scam.</span>
+    <div class="wrap">
+      <section class="intro">
+        <h1>Free tools that help older people spot scams</h1>
+        <p class="lede">For older adults in Canada and the US, and the family and friends who look out for them. Made by a nonprofit.</p>
+      </section>
+
+      <div class="tools">
+        <h2 class="eyebrow">Our tools</h2>
+        <section class="tool" aria-labelledby="t-mch">
+          <div class="tool-text">
+            <div class="tool-head">
+              <svg class="mch-mark" aria-hidden="true" focusable="false" width="72" height="72" viewBox="0 0 48 48"><rect class="tile" width="48" height="48" rx="12"/><path class="on-tile" d="M11 14.5a4.5 4.5 0 0 1 4.5-4.5h17a4.5 4.5 0 0 1 4.5 4.5v12a4.5 4.5 0 0 1-4.5 4.5H21l-6.5 6.2V31a4.5 4.5 0 0 1-3.5-4.4z"/><rect class="tile" x="18.2" y="17" width="3.2" height="7" rx="1.6"/><rect class="tile" x="22.4" y="14" width="3.2" height="13" rx="1.6"/><rect class="tile" x="26.6" y="17" width="3.2" height="7" rx="1.6"/></svg>
+              <h2 id="t-mch">My Call Helper</h2>
+            </div>
+            <p><b>Help on the phone, in big type.</b> Put your call on speaker next to an iPad or laptop and press Start listening. Notes appear in plain words as you talk. If the caller asks for a code, gift cards or control of your screen, a red STOP tells you to hang up.</p>
+            <ul class="points">
+              <li>Free. No account and no login.</li>
+              <li>What you hear is sent to write the notes. The notes stay on your device, and no recording is kept.</li>
+              <li>Text up to twice as big, and a high-contrast mode.</li>
+            </ul>
+            <div class="actions">
+              <a class="primary" href="/mycallhelper">Open My Call Helper<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="secondary" href="/mycallhelper/demo">Try a sample call first</a>
+            </div>
+          </div>
+
+          <!-- A picture of the app, drawn in HTML: hidden from screen readers, nothing in it can be pressed. -->
+          <figure class="preview" aria-hidden="true" inert>
+            <div class="screen">
+              <div class="screen-bar">
+                <svg class="mch-mark" width="28" height="28" viewBox="0 0 48 48"><rect class="tile" width="48" height="48" rx="8"/><path class="on-tile" d="M11 14.5a4.5 4.5 0 0 1 4.5-4.5h17a4.5 4.5 0 0 1 4.5 4.5v12a4.5 4.5 0 0 1-4.5 4.5H21l-6.5 6.2V31a4.5 4.5 0 0 1-3.5-4.4z"/><rect class="tile" x="18.2" y="17" width="3.2" height="7" rx="1.6"/><rect class="tile" x="22.4" y="14" width="3.2" height="13" rx="1.6"/><rect class="tile" x="26.6" y="17" width="3.2" height="7" rx="1.6"/></svg>
+                <span class="screen-title">Listening to your call</span>
+                <span class="screen-stop">Stop listening</span>
+              </div>
+              <div class="screen-body">
+                <div class="screen-ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg><span>No warning signs so far</span></div>
+                <div class="screen-notes">
+                  <span class="screen-label">NOTES</span>
+                  <span>Dr. Patel's office called.</span>
+                  <span>The appointment moved to Thursday at 2 pm.</span>
+                  <span class="screen-new">Bring your health card.</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>What you see during a call</figcaption>
+          </figure>
+        </section>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p class="disclaimer">
-      We give general information, not legal or financial advice. If you've lost money,
-      contact your bank, then report it:
-    </p>
-    <ul class="report-list">
-      <li>
-        <strong>US:</strong> report at
-        <a href="https://reportfraud.ftc.gov">ReportFraud.ftc.gov</a> or call the AARP Fraud
-        Watch helpline at <a href="tel:+18779083360">1-877-908-3360</a>.
-      </li>
-      <li>
-        <strong>Canada:</strong> Canadian Anti-Fraud Centre at
-        <a href="tel:+18884958501">1-888-495-8501</a>.
-      </li>
-    </ul>
+    <div class="wrap">
+      <h2>If you've lost money</h2>
+      <p>We give general information, not legal or financial advice. If you've lost money, contact your bank, then report it:</p>
+      <ul class="report-list">
+        <li><strong>US:</strong> report at <a href="https://reportfraud.ftc.gov"><span class="nw">ReportFraud</span><wbr><span class="nw">.ftc.gov</span></a> or call the AARP Fraud Watch helpline at <a href="tel:+18779083360"><span class="nw">1-877-</span><wbr><span class="nw">908-3360</span></a>.</li>
+        <li><strong>Canada:</strong> Canadian Anti-Fraud Centre at <a href="tel:+18884958501"><span class="nw">1-888-</span><wbr><span class="nw">495-8501</span></a>.</li>
+      </ul>
+    </div>
   </footer>
+
+  <script src="controls.js"></script>
 </body>
 </html>

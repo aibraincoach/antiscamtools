@@ -1,154 +1,406 @@
-/* Anti-Scam Tools — placeholder site
-   Priorities: large type, high contrast, big tap targets, no motion surprises. */
+/* Anti-Scam Tools hub (#70). Built from design/brand/artboards/Hub*.dc.html in My Call Helper.
+   Colours: design/brand/tokens.css, copied below unchanged. No colour is typed anywhere else. */
 
 :root {
-  --bg: #ffffff;
-  --fg: #101010;
-  --muted: #333333;
-  --link: #0b4f9e;
-  --link-visited: #5b2d8e;
-  --border: #101010;
-  --card-bg: #f4f7fb;
-  --focus: #b3005c;
-  --base-size: 1.25rem; /* 20px */
+  /* Brand (#60) */
+  --color-brand: #1F4E8C;          /* Harbour blue: logo tile, primary buttons, links, focus */
+  --color-brand-strong: #173B6B;   /* pressed / hover */
+  --color-on-brand: #FFFFFF;        /* text on brand */
+  --color-brand-tint: #E8EFF7;     /* numbered steps, selected rows, info panels */
+  --color-link: var(--color-brand);
+  --color-focus: var(--color-brand);
+
+  /* Ground and text */
+  --color-bg: #FAF7F2;            /* warm paper */
+  --color-surface: #FFFFFF;
+  --color-text: #1A1F2B;          /* ink */
+  --color-muted: #3E4654;
+  --color-text-muted: #3E4654;
+  --color-tint: #F2EDE4;          /* linen */
+  --color-border: #8A8275;        /* control outlines, 3.6:1 */
+  --color-border-soft: #E3DDD2;
+  --color-panel-border: #E3DDD2;
+
+  /* Status: reserved, unchanged */
+  --color-ok: #1E6B33;
+  --color-careful-text: #7A4B00;
+  --color-careful-bg: #FFF3C4;
+  --color-stop: #9E1B14;
+  --color-stop-text: #FFFFFF;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+[data-contrast="high"] {
+  --color-brand: #0F2E57;
+  --color-brand-strong: #0F2E57;
+  --color-brand-tint: #FFFFFF;
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-text: #000000;
+  --color-muted: #000000;
+  --color-text-muted: #000000;
+  --color-tint: #FFFFFF;
+  --color-border: #000000;
+  --color-border-width: 3px;
+  --color-panel-border: #000000;
+  --color-stop: #A00000;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
+/* Fonts, self-hosted (fonts/, SIL Open Font License: fonts/OFL-*.txt). The same variable
+   files, latin subset, that Google Fonts served for this page. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: Newsreader;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Text size: five steps, 100% to 200%, as in the app. */
+:root { --s: 1; --border-width: 1px; --focus: 3px; }
+[data-text-step="1"] { --s: 1.25; }
+[data-text-step="2"] { --s: 1.5; }
+[data-text-step="3"] { --s: 1.75; }
+[data-text-step="4"] { --s: 2; }
+[data-contrast="high"] { --border-width: 3px; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--color-bg); }
 
 body {
   margin: 0;
-  padding: 1.5rem 1.25rem 2.5rem;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: var(--base-size);
-  line-height: 1.6;
-  max-width: 46rem;
-  margin-inline: auto;
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: calc(22px * var(--s));
+  line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
-/* Skip link — visible only when focused */
+.serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+
+a { color: var(--color-link); }
+a:hover { color: var(--color-brand-strong); }
+
+a:focus-visible, button:focus-visible {
+  outline: var(--focus) solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
-  top: 0;
-  background: var(--fg);
-  color: var(--bg);
-  padding: 0.75rem 1rem;
-  border-radius: 0.25rem;
+  top: 8px;
+  z-index: 30;
+  padding: 12px 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 18px;
   font-weight: 700;
 }
+.skip-link:focus { left: 8px; }
 
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-  z-index: 10;
+/* Top bar: fixed size at every text step, like the app's. */
+.top-bar {
+  position: relative;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 32px;
+  background: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-panel-border);
 }
 
-.site-header {
-  padding-block: 1rem 1.5rem;
-  border-bottom: 3px solid var(--border);
-  margin-bottom: 2rem;
+.home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--color-text);
+  text-decoration: none;
 }
+.home:hover { color: var(--color-text); }
+
+.hub-mark, .mch-mark { display: block; flex: 0 0 auto; }
+.tile { fill: var(--color-brand); }
+.on-tile { fill: var(--color-on-brand); }
+
+.wordmark {
+  font-family: Newsreader, Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.controls { position: relative; display: flex; align-items: center; }
+.group { display: flex; gap: 8px; }
+
+.control, .trigger {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: max(1.5px, var(--border-width)) solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.control:hover:not(:disabled) { background: var(--color-bg); }
+/* A disabled control still says what it is and why it can't be pressed. */
+.control:disabled { background: var(--color-bg); border-style: dashed; cursor: not-allowed; }
+.control[aria-pressed="true"] { border-style: double; border-width: 3px; }
+
+.trigger {
+  display: none;
+  width: 52px;
+  height: 48px;
+  padding: 0;
+  font-weight: 600;
+  align-items: center;
+  justify-content: center;
+}
+.aa { display: flex; align-items: baseline; }
+.a1 { font-size: 15px; }
+.a2 { font-size: 23px; }
+
+/* Under 1000px the three controls fold behind "Aa", as in the app. */
+@media (max-width: 999.98px) {
+  .trigger { display: inline-flex; }
+  .group { display: none; }
+  .group[data-open="true"] {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 15rem;
+    padding: 8px;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 8px;
+  }
+  .group[data-open="true"] .control { width: 100%; min-height: 48px; text-align: left; }
+}
+
+/* Main */
+main { padding: 64px 64px 72px; }
+.wrap { max-width: 1152px; margin: 0 auto; }
+main .wrap { display: flex; flex-direction: column; gap: calc(48px * var(--s)); }
+
+.intro { display: flex; flex-direction: column; gap: calc(20px * var(--s)); max-width: 760px; }
 
 h1 {
-  font-size: clamp(2.5rem, 8vw, 3.75rem);
-  line-height: 1.1;
-  margin: 0 0 0.5rem;
+  margin: 0;
+  font-family: Newsreader, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: calc(56px * (1 + (var(--s) - 1) * 0.42));
+  line-height: 1.12;
   letter-spacing: -0.01em;
 }
 
-.tagline {
-  font-size: 1.375rem;
-  color: var(--muted);
+.lede { margin: 0; color: var(--color-muted); }
+
+.tools { display: flex; flex-direction: column; gap: 16px; }
+
+.eyebrow {
   margin: 0;
-  max-width: 32ch;
-}
-
-/* Card — informational only; My Call Helper is not linked until it ships */
-.card {
-  display: block;
-  padding: 1.5rem;
-  border: 3px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--card-bg);
-  color: var(--fg);
-}
-
-.card-title {
-  display: block;
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.card-badge {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.15rem 0.6rem;
-  border: 2px solid var(--border);
-  border-radius: 999px;
-  font-size: 1rem;
+  font-size: calc(20px * var(--s));
   font-weight: 700;
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
-.card-text {
-  display: block;
-  margin-top: 0.75rem;
-  color: var(--muted);
+.tool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  padding: 40px;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-panel-border);
+  border-radius: 20px;
 }
+
+.tool-text {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--s));
+}
+.tool-text p { margin: 0; }
+
+.tool-head { display: flex; align-items: center; gap: 16px; }
+.tool-head h2 {
+  margin: 0;
+  font-family: Newsreader, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: calc(40px * (1 + (var(--s) - 1) * 0.68));
+  line-height: 1.1;
+}
+
+.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--s));
+  line-height: 1.35;
+}
+.points li { display: flex; gap: 12px; align-items: baseline; }
+.points li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: calc(10px * var(--s));
+  height: calc(10px * var(--s));
+  border-radius: 999px;
+  background: var(--color-brand);
+  transform: translateY(calc(-2px * var(--s)));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: calc(8px * var(--s));
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: calc(40px + 24px * var(--s));
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.primary:hover { background: var(--color-brand-strong); color: var(--color-on-brand); }
+.primary svg { flex: 0 0 auto; }
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* The picture of the app. It keeps its own small, fixed sizes: it is a picture. */
+.preview { margin: 0; flex: 0 1 430px; display: flex; flex-direction: column; gap: 12px; }
+.screen { border-radius: 16px; border: var(--border-width) solid var(--color-panel-border); background: var(--color-bg); overflow: hidden; }
+.screen-bar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-panel-border);
+}
+.screen-title { flex: 1; font-size: 15px; font-weight: 700; }
+.screen-stop { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: max(1.5px, var(--border-width)) solid var(--color-border); }
+.screen-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.screen-ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid var(--color-ok);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.screen-ok svg { flex: 0 0 auto; color: var(--color-ok); }
+.screen-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: var(--border-width) solid var(--color-panel-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font-size: 17px;
+  line-height: 1.35;
+}
+.screen-label { font-size: 14px; font-weight: 700; color: var(--color-muted); }
+.screen-new { margin: 0 -8px; padding: 4px 8px; border-radius: 8px; background: var(--color-brand-tint); }
+.preview figcaption { font-size: calc(18px * var(--s)); color: var(--color-muted); }
 
 /* Footer */
 .site-footer {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #767676;
+  padding: 48px 64px 56px;
+  background: var(--color-tint);
+  border-top: var(--border-width) solid var(--color-panel-border);
+}
+.site-footer .wrap { display: flex; flex-direction: column; gap: calc(16px * var(--s)); font-size: calc(20px * var(--s)); line-height: 1.45; }
+.site-footer h2 { margin: 0; font-size: calc(22px * var(--s)); font-weight: 700; }
+.site-footer p { margin: 0; }
+.report-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: calc(16px * var(--s)); }
+.report-list li { padding: 16px; background: var(--color-surface); border: var(--border-width) solid var(--color-panel-border); border-radius: 12px; }
+/* Links inside a sentence: inline, as drawn (WCAG target size exempts inline links). */
+.report-list a { font-weight: 700; text-underline-offset: 3px; }
+.nw { white-space: nowrap; }
+
+/* Narrower screens */
+@media (max-width: 899.98px) {
+  main { padding: 40px 32px 56px; }
+  .site-footer { padding: 40px 32px 48px; }
+  .report-list { grid-template-columns: 1fr; }
 }
 
-.disclaimer {
-  font-size: 1.0625rem;
-  color: var(--muted);
-  margin: 0;
+/* Phone (the HubPhone boards) */
+@media (max-width: 599.98px) {
+  .top-bar { padding: 0 12px; }
+  .hub-mark { width: 36px; height: 36px; }
+  .wordmark { font-size: 21px; }
+  main { padding: 24px 16px 40px; }
+  main .wrap { gap: calc(24px * var(--s)); }
+  .intro { gap: calc(16px * var(--s)); }
+  h1 { font-size: calc(33px * (1 + (var(--s) - 1) * 0.42)); }
+  .tool { padding: 16px; border-radius: 16px; }
+  .tool-text { flex-basis: 100%; }
+  .tool-head { gap: 12px; }
+  .tool-head .mch-mark { width: 56px; height: 56px; }
+  .tool-head h2 { font-size: calc(28px * (1 + (var(--s) - 1) * 0.68)); }
+  .actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .primary { width: 100%; padding: 12px 16px; }
+  .preview { display: none; }
+  .site-footer { padding: 24px 16px 32px; }
 }
 
-.report-list {
-  font-size: 1.0625rem;
-  color: var(--muted);
-  margin: 0.75rem 0 0;
-  padding-left: 1.5rem;
-}
-
-.report-list li + li {
-  margin-top: 0.5rem;
-}
-
-a {
-  color: var(--link);
-}
-
-a:visited {
-  color: var(--link-visited);
-}
-
-/* Always-visible, high-contrast focus ring */
-a:focus-visible {
-  outline: 4px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 0.25rem;
-}
-
-@media (min-width: 40rem) {
-  body {
-    padding-block: 3rem 4rem;
-  }
+/* Biggest text on a phone: a little more room for words (HubPhoneXL). */
+@media (max-width: 599.98px) {
+  [data-text-step="3"] main, [data-text-step="4"] main { padding-left: 12px; padding-right: 12px; }
+  [data-text-step="3"] .tool, [data-text-step="4"] .tool { padding: 12px; }
+  [data-text-step="3"] .report-list li, [data-text-step="4"] .report-list li { padding: 12px; }
+  [data-text-step="3"] .site-footer, [data-text-step="4"] .site-footer { padding-left: 12px; padding-right: 12px; }
 }
