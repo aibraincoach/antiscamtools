@@ -2,6 +2,8 @@
 
 Made with `capture.js` (Playwright from the My Call Helper checkout; nothing installed here). Not deployed (`.vercelignore`).
 
+**Fonts are self-hosted** (`fonts/`, with their OFL licences): every capture below logged **0 requests outside the page's own origin**, and all 17 captures are pixel-identical to the Google Fonts version (77927fc).
+
 | Capture | Sideways overflow | "Coming soon" | Controls under 44 px | Focusable in picture | h1 count |
 |---|---|---|---|---|---|
 | hub-1280-100 | 0 px | no | 0 | 0 | 1 |

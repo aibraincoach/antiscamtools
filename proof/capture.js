@@ -9,6 +9,8 @@ const path = require("path");
     const ctx = await b.newContext({ viewport: { width: w, height: h } });
     const p = await ctx.newPage();
     const errors = [];
+    const outside = [];
+    p.on("request", (q) => { if (new URL(q.url()).origin !== new URL(base).origin) outside.push(q.url()); });
     p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     p.on("pageerror", (e) => errors.push(String(e)));
     await p.addInitScript((s) => localStorage.setItem("mch.settings", JSON.stringify(s)), { textStep: step, contrast });
@@ -27,7 +29,7 @@ const path = require("path");
     });
     const name = `hub-${w}-${step ? 200 : 100}${contrast === "high" ? "-hc" : ""}`;
     await p.screenshot({ path: path.join(out, name + ".png"), fullPage: true });
-    rows.push({ name, ...r, errors });
+    rows.push({ name, ...r, errors, outside });
     await ctx.close();
   }
   // H5: the setting round-trips through the controls.
