@@ -232,7 +232,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Hero */
-main { padding: 24px 64px 72px; }
+main { padding: 24px 64px 72px; overflow-x: clip; }
 
 .hero {
   display: flex;
@@ -333,38 +333,47 @@ h1 {
   color: var(--muted);
 }
 
-/* Hero art: kitchen-table scene + a listening card and a STOP card. */
+/* Hero art (designer 05:53Z): the scene on an olive-wash panel that runs off the right edge
+   of the page; the Listening window overlaps the bottom of the scene, and the STOP phone
+   overlaps the window's right edge. */
 .hero-art {
   position: relative;
-  flex: 1 1 560px;
+  flex: 1 1 600px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  padding-bottom: 24px;
+}
+.scene-panel {
+  background: var(--olive-wash);
+  border-radius: 28px;
+  padding: 36px 36px 120px 36px;
+  margin-right: calc(50% - 50vw);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 .scene {
   display: block;
   width: 100%;
-  max-width: 640px;
+  max-width: 560px;
   height: auto;
+  margin: 0 auto;
 }
 .mockups {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 16px;
-  margin-top: -24px;
-  width: 100%;
-  font-size: 16px;
+  position: relative;
+  display: block;
+  width: min(470px, 84%);
+  margin: -150px 0 0 24px;
+  font-size: 17px;
 }
 .mock-window {
-  flex: 1 1 340px;
-  max-width: 480px;
-  padding: 18px;
-  border-radius: 20px;
+  width: 100%;
+  max-width: 470px;
+  padding: 22px;
+  border-radius: 22px;
   background: var(--surface);
-  box-shadow: var(--shadow-window);
+  box-shadow: 0 8px 48px rgb(26 26 23 / 14%);
 }
 .mock-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .pill {
@@ -412,14 +421,19 @@ h1 {
 .time { color: var(--muted); font-weight: 400; margin-right: 8px; font-variant-numeric: tabular-nums; }
 
 .mock-stop {
-  flex: 0 0 190px;
-  padding: 22px 18px;
-  border-radius: 20px;
+  position: absolute;
+  right: -178px;
+  top: 64px;
+  width: 190px;
+  padding: 26px 14px 18px;
+  border-radius: 30px;
+  border: 6px solid #FFFFFF;
   background: var(--stop);
   color: #FFFFFF;
-  box-shadow: var(--shadow-window);
+  box-shadow: 0 8px 48px rgb(26 26 23 / 14%);
 }
-.stop-word { margin: 0; font-family: var(--serif); font-size: 40px; font-weight: 500; line-height: 1; }
+/* STOP is Atkinson 700, exactly like the app's STOP (the serif is only for titles). */
+.stop-word { margin: 0; font-family: var(--sans); font-size: 34px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
 .stop-hang { margin: 12px 0 0; font-weight: 700; font-size: 19px; }
 .stop-why { margin: 8px 0 0; font-size: 15px; line-height: 1.4; }
 .stop-call {
@@ -434,6 +448,8 @@ h1 {
 }
 
 /* Sections */
+.hero + .section { margin-top: 104px; }
+
 .section {
   max-width: 920px;
   margin: 72px auto 0;
@@ -497,9 +513,10 @@ h1 {
   h1 { font-size: min(calc(46px * var(--s)), 72px); overflow-wrap: anywhere; }
   .lede { font-size: calc(22px * var(--s)); }
   .hero { gap: 24px; }
-  .hero-art { flex-basis: auto; }
-  .mockups { margin-top: 0; }
-  .mock-stop { flex: 1 1 100%; max-width: none; }
+  .hero-art { flex-basis: auto; padding-bottom: 0; }
+  .scene-panel { margin-right: 0; padding: 18px 18px 22px; border-radius: 24px; }
+  .mockups { width: 100%; margin: 16px 0 0; font-size: 16px; }
+  .mock-stop { position: static; width: auto; margin-top: 16px; padding: 22px 18px; border-radius: 24px; }
   .actions { flex-direction: column; align-items: stretch; }
   .primary, .secondary { width: 100%; }
   .site-footer { padding: 32px 20px 40px; margin-top: 48px; }
