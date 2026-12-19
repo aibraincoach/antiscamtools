@@ -7,9 +7,10 @@
   <meta name="description" content="Free tools that help older people in the US and Canada spot scams.">
   <!-- The app's own text size and contrast (localStorage "mch.settings"), set before first paint. -->
   <script>(function(){try{var raw=window.localStorage.getItem("mch.settings");var s=raw?JSON.parse(raw):null;var step=s&&typeof s.textStep==="number"&&s.textStep%1===0&&s.textStep>=0&&s.textStep<=4?s.textStep:0;var contrast=s&&s.contrast==="high"?"high":"normal";var el=document.documentElement;el.setAttribute("data-text-step",String(step));el.setAttribute("data-contrast",contrast);}catch(e){}})();</script>
-  <link rel="icon" href="hub-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="hub-mark-warm.svg" type="image/svg+xml">
   <!-- Fonts are served from this site: no request leaves antiscamtools.tech. -->
   <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,8 +18,19 @@
 
   <header class="top-bar">
     <a class="home" href="/" aria-label="Anti-Scam Tools, home">
+      <svg class="mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="5.2" fill="var(--brown)" />
+        <path d="M12.2 11.8a11.5 11.5 0 0 0 0 16.4M27.8 11.8a11.5 11.5 0 0 1 0 16.4" fill="none" stroke="var(--olive)" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M7 7a18.5 18.5 0 0 0 0 26M33 7a18.5 18.5 0 0 1 0 26" fill="none" stroke="var(--olive)" stroke-width="3.4" stroke-linecap="round" opacity="0.55" />
+      </svg>
       <span class="wordmark">Anti-Scam Tools</span>
     </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#mch">My Call Helper</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="nav-cta" href="/mycallhelper">Open My Call Helper</a>
     <div class="controls">
       <button type="button" class="trigger" aria-expanded="false" aria-controls="text-controls" aria-label="Text size and contrast"><span aria-hidden="true" class="aa"><span class="a1">A</span><span class="a2">a</span></span></button>
       <div class="group" id="text-controls" data-open="false">
@@ -30,34 +42,78 @@
   </header>
 
   <main id="main">
-    <div class="wrap">
-      <section class="intro">
-        <h1>Free tools that help older people spot scams</h1>
-        <p class="lede">For older adults in Canada and the US, and the family and friends who look out for them. Made by a nonprofit.</p>
-      </section>
-
-      <div class="tools">
-        <section class="tool" aria-labelledby="t-mch">
-          <div class="tool-text">
-            <div class="tool-head">
-              <h2 id="t-mch">My Call Helper</h2>
-            </div>
-            <p><b>Help on the phone, in big type.</b> Put your call on speaker next to an iPad or laptop and press Start listening. Notes appear in plain words as you talk. If the caller asks for a code, gift cards or control of your screen, a red STOP tells you to hang up.</p>
-            <ul class="points">
-              <li>Free. No account and no login.</li>
-              <li>What you hear is sent to write the notes. The notes stay on your device, and no recording is kept.</li>
-              <li>Text up to twice as big, and a high-contrast mode.</li>
-            </ul>
-            <div class="actions">
-              <a class="primary" href="/mycallhelper">Open My Call Helper</a>
-              <a class="secondary" href="/mycallhelper/demo">Try a sample call first</a>
-            </div>
-          </div>
-
-          <figure class="shot"><img src="stop-crop.png" alt="" width="360" height="410"><figcaption>When a caller asks for a code, this fills the screen.</figcaption></figure>
-        </section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="tag"><span class="tag-free">Free</span> No sign-in. Works in your browser.</p>
+        <h1 id="hero-title">A calm second pair of ears on every phone call.</h1>
+        <p class="lede">Put the call on speaker. My Call Helper writes down what's said, and tells you to hang up if it sounds like a scam.</p>
+        <div class="actions">
+          <a class="primary" href="/mycallhelper/demo">Try a sample call</a>
+          <a class="secondary" href="/mycallhelper">Open My Call Helper</a>
+        </div>
+        <p class="privacy-line">Nothing is recorded. Your notes stay on your device.</p>
       </div>
-    </div>
+
+      <div class="hero-art">
+        <img class="scene" src="scene.svg" alt="A kitchen table: a tablet showing notes, a phone on speaker, a cup, glasses and a family photo by a window." width="360" height="240">
+        <div class="mockups" aria-hidden="true">
+          <div class="mock-window">
+            <div class="mock-top">
+              <span class="pill"><span class="wave"><i></i><i></i><i></i><i></i></span>Listening · 04:12</span>
+              <span class="chip ok">✓ No warning signs</span>
+            </div>
+            <div class="seg"><span class="on">Notes</span><span>Everything said</span></div>
+            <ul class="mock-notes">
+              <li><span class="time">4:01</span> The caller says he's from the bank's fraud team.</li>
+              <li><span class="time">4:05</span> He says there's a charge of $480 at an electronics store.</li>
+              <li><span class="time">4:09</span> You said you didn't make that purchase.</li>
+              <li class="new"><span class="time">4:12</span> He asks you to confirm your full name and date of birth.</li>
+            </ul>
+          </div>
+          <div class="mock-stop">
+            <p class="stop-word">STOP</p>
+            <p class="stop-hang">Hang up now.</p>
+            <p class="stop-why">He asked for the code the bank texted you.</p>
+            <p class="stop-call">Call Sarah</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mch" aria-labelledby="mch-title">
+      <p class="label">The tool</p>
+      <h2 id="mch-title">My Call Helper</h2>
+      <p class="section-lede"><b>Help on the phone, in big type.</b> Put your call on speaker next to an iPad or laptop and press Start listening. Notes appear in plain words as you talk. If the caller asks for a code, gift cards or control of your screen, a red STOP tells you to hang up.</p>
+      <ul class="points">
+        <li>Free. No account and no login.</li>
+        <li>What you hear is sent to write the notes. The notes stay on your device, and no recording is kept.</li>
+        <li>Text up to twice as big, and a high-contrast mode.</li>
+      </ul>
+      <div class="actions">
+        <a class="primary" href="/mycallhelper">Open My Call Helper</a>
+        <a class="secondary" href="/mycallhelper/demo">Try a sample call first</a>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <p class="label">How it works</p>
+      <h2 id="how-title">Three small steps</h2>
+      <ol class="steps">
+        <li>When you're on a phone call, turn on the speaker on your phone.</li>
+        <li>Put the phone next to this screen and press <b>Start listening</b>.</li>
+        <li>I'll write notes as you talk and warn you if it sounds like a scam.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <p class="label people">Privacy</p>
+      <h2 id="privacy-title">What happens to what you say</h2>
+      <ul class="points">
+        <li>Nothing is recorded. What I hear is sent over the internet so I can write notes. I don't keep the recording.</li>
+        <li>Your notes are saved on this computer, tablet or phone only. If you clear your browser's history, they're deleted.</li>
+        <li>I can make mistakes. If you're not sure about a call, hang up and call back on a number you trust, like the one on your bill or bank card.</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="site-footer">

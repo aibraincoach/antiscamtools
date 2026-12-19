@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/mycallhelper/",
+      "destination": "https://mycallhelper.vercel.app/mycallhelper"
+    },
+    {
       "source": "/mycallhelper",
       "destination": "https://mycallhelper.vercel.app/mycallhelper"
     },
