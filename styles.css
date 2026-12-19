@@ -199,7 +199,7 @@ a:focus-visible, button:focus-visible {
 .control[aria-pressed="true"] { border-width: 3px; }
 
 .trigger {
-  display: none;
+  display: inline-flex;
   width: 48px;
   height: 48px;
   padding: 0;
@@ -210,26 +210,24 @@ a:focus-visible, button:focus-visible {
 .a1 { font-size: 15px; }
 .a2 { font-size: 23px; }
 
-@media (max-width: 1299.98px) {
-  .trigger { display: inline-flex; }
-  .group { display: none; }
-  .group[data-open="true"] {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 20;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    min-width: 15rem;
-    padding: 8px;
-    background: var(--surface);
-    border: 1px solid var(--control);
-    border-radius: 16px;
-    box-shadow: var(--shadow-lift);
-  }
-  .group[data-open="true"] .control { width: 100%; min-height: 48px; text-align: left; }
+/* Issue: desktop text controls behind the single Aa button, as on the phone. */
+.group { display: none; }
+.group[data-open="true"] {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 15rem;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lift);
 }
+.group[data-open="true"] .control { width: 100%; min-height: 48px; text-align: left; }
 
 /* Hero */
 main { padding: 24px 64px 72px; overflow-x: clip; }
@@ -472,16 +470,40 @@ h1 {
 .points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; line-height: 1.4; }
 .points li { padding: 14px 0; border-top: 1px solid var(--rule); }
 
+/* Steps as grouped rows: a brown Literata numeral beside each line, rows split by hairlines. */
 .steps {
   margin: 0;
-  padding: 0 0 0 1.4em;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   font-size: calc(22px * var(--s));
   line-height: 1.45;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+  padding: 0 24px;
 }
-.steps li::marker { color: var(--olive); font-weight: 700; }
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+}
+.steps li:first-child { border-top: 0; }
+.steps li::before {
+  content: counter(step);
+  flex: none;
+  min-width: 1.2em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(34px * var(--s));
+  line-height: 1;
+  color: var(--brown);
+}
 
 /* Footer */
 .site-footer {
@@ -499,7 +521,7 @@ h1 {
 .nw { white-space: nowrap; }
 
 /* Narrow screens */
-@media (max-width: 1299.98px) {
+@media (max-width: 1099.98px) {
   .top-bar { padding: 0 32px; gap: 16px; }
   .nav { display: none; }
   .nav-cta { display: none; }
